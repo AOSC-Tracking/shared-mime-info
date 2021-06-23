@@ -13,6 +13,16 @@ update_mime_database = executable('update-mime-database',
     install: true,
 )
 
+update_mime_database_native = executable('update-mime-database-native',
+    'update-mime-database.c',
+    dependencies: [
+        glib2_native,
+        libxml_native,
+    ],
+    install: false,
+    native: true,
+)
+
 test_subclassing = executable('test-subclassing',
     'test-subclassing.c',
     dependencies: [
