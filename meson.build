@@ -59,6 +59,9 @@ endforeach
 libxml = dependency('libxml-2.0',   version: '>=2.4')
 glib2  = dependency('glib-2.0',     version: '>=2.6.0')
 
+libxml_native = dependency('libxml-2.0',   version: '>=2.4',   native: true)
+glib2_native  = dependency('glib-2.0',     version: '>=2.6.0', native: true)
+
 gio = dependency('gio-2.0', required: false)
 
 subdir('po')
@@ -77,10 +80,7 @@ configure_file(
 )
 
 if get_option('update-mimedb')
-    upd_tool = (meson.is_cross_build()
-        ? find_program('update-mime-database').path()
-        : update_mime_database.full_path()
-    )
+    upd_tool = update_mime_database_native.full_path()
     meson.add_install_script('sh', '-c', ' '.join([
         upd_tool, '-V', '${MESON_INSTALL_DESTDIR_PREFIX}' / get_option('datadir') / 'mime',
     ]))
