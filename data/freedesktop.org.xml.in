@@ -2512,6 +2512,14 @@ command to generate the output files.
       <match type="string" value="FORM" offset="0"/>
     </magic>
   </mime-type>
+    <mime-type type="application/x-inary">
+    <comment>Inary package</comment>
+    <glob pattern="*.inary"/>
+  </mime-type>
+  <mime-type type="application/x-inary-rfp">
+    <comment>Inary RFP package</comment>
+    <glob pattern="*.rfp.inary"/>
+  </mime-type>
   <mime-type type="application/x-ipod-firmware">
     <comment>iPod firmware</comment>
     <magic priority="50">
