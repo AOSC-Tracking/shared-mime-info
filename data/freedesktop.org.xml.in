@@ -2512,13 +2512,20 @@ command to generate the output files.
       <match type="string" value="FORM" offset="0"/>
     </magic>
   </mime-type>
-    <mime-type type="application/x-inary">
+  <mime-type type="application/x-inary">
     <comment>Inary package</comment>
+    <acronym>INARY</acronym>
+    <expanded-acronym>Inary package format</expanded-acronym>
+    <sub-class-of type="application/zip"/>
     <glob pattern="*.inary"/>
+    <alias type="application/inary"/>
   </mime-type>
   <mime-type type="application/x-inary-rfp">
-    <comment>Inary RFP package</comment>
+    <comment>Inary package format (RFP)</comment>
+    <acronym>RFP.INARY</acronym>
+    <sub-class-of type="application/x-inary"/>
     <glob pattern="*.rfp.inary"/>
+    <alias type="application/rfp-inary"/>
   </mime-type>
   <mime-type type="application/x-ipod-firmware">
     <comment>iPod firmware</comment>
