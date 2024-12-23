@@ -722,12 +722,18 @@ iso-file.iso application/vnd.efi.iso oxo
 bug106330.iso application/vnd.efi.iso oxo
 # N+ for PSP truncated to 1Ko
 n-plus.cso application/x-compressed-iso
+# GPT disk images
 disk.img application/vnd.efi.img oxo
 disk.img.xz application/x-raw-disk-image-xz-compressed oxo
 disk.raw-disk-image application/vnd.efi.img oxo
 disk.raw-disk-image.xz application/x-raw-disk-image-xz-compressed oxo
 disk.gpt application/vnd.efi.img xoo
 disk.raw application/vnd.efi.img
+# MBR disk images
+mbrNoExt application/x-mbr-diskimage xoo
+disk.mbr application/x-mbr-diskimage
+mbr.img application/x-mbr-diskimage xox
+mbr.raw application/x-mbr-diskimage xox
 # Disk 1 of the Agony Amiga game truncated to 1Ko
 adf-test.adf application/x-amiga-disk-format
 # AppImage
