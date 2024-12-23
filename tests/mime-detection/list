@@ -1135,3 +1135,7 @@ pcb-gerberjob.gbrjob application/x-gerber-job ox
 
 pcb-drillFile.drl application/x-excellon
 pcb-drillFileNoExt application/x-excellon x
+
+#Panasonic RAW image
+panasonic.raw image/x-panasonic-rw
+panasonicnoext image/x-panasonic-rw xoo
