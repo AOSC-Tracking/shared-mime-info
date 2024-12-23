@@ -729,6 +729,7 @@ disk.raw-disk-image application/vnd.efi.img oxo
 disk.raw-disk-image.xz application/x-raw-disk-image-xz-compressed oxo
 disk.gpt application/vnd.efi.img xoo
 disk.raw application/vnd.efi.img xoo
+disk.raw.xz application/x-raw-disk-image-xz-compressed oxo
 # MBR disk images
 mbrNoExt application/x-mbr-diskimage xoo
 disk.mbr application/x-mbr-diskimage
