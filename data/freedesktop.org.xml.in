@@ -1988,7 +1988,9 @@ command to generate the output files.
   <mime-type type="application/x-mbr-diskimage">
     <comment>MBR/DOS disk image</comment>
     <alias type="application/x-raw-disk-image"/>
+    <glob pattern="*.img"/>
     <glob pattern="*.mbr"/>
+    <glob pattern="*.raw"/>
     <magic>
       <match type="string" value="\x55\xAA" offset="510"/>
     </magic>
