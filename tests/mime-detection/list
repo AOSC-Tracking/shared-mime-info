@@ -1135,3 +1135,10 @@ pcb-gerberjob.gbrjob application/x-gerber-job ox
 
 pcb-drillFile.drl application/x-excellon
 pcb-drillFileNoExt application/x-excellon x
+
+#Minecraft
+test.mcfunction text/mcfunction
+test.snbt text/snbt
+test.mcschema text/mcschema
+test.mcr application/x-minecraft-region
+test.mca application/x-minecraft-anvil-region
