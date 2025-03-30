@@ -731,11 +731,19 @@ iso-file.iso application/vnd.efi.iso oxo
 bug106330.iso application/vnd.efi.iso oxo
 # N+ for PSP truncated to 1Ko
 n-plus.cso application/x-compressed-iso
-disk.img application/vnd.efi.img oxo
+# GPT disk images
+disk.img application/vnd.efi.img xxo
 disk.img.xz application/x-raw-disk-image-xz-compressed oxo
 disk.raw-disk-image application/vnd.efi.img oxo
 disk.raw-disk-image.xz application/x-raw-disk-image-xz-compressed oxo
 disk.gpt application/vnd.efi.img xoo
+disk.raw application/vnd.efi.img xoo
+disk.raw.xz application/x-raw-disk-image-xz-compressed oxo
+# MBR disk images
+mbrNoExt application/x-mbr-diskimage xoo
+disk.mbr application/x-mbr-diskimage
+mbr.img application/x-mbr-diskimage xoo
+mbr.raw application/x-mbr-diskimage xoo
 # Disk 1 of the Agony Amiga game truncated to 1Ko
 adf-test.adf application/x-amiga-disk-format
 # AppImage
@@ -1145,3 +1153,7 @@ pcb-gerberjob.gbrjob application/x-gerber-job ox
 
 pcb-drillFile.drl application/x-excellon
 pcb-drillFileNoExt application/x-excellon x
+
+#Panasonic RAW image
+panasonic.raw image/x-panasonic-rw x
+panasonicnoext image/x-panasonic-rw x

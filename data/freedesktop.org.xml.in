@@ -1991,11 +1991,22 @@ command to generate the output files.
     <comment>Apple disk image</comment>
     <glob pattern="*.dmg"/>
   </mime-type>
+  <mime-type type="application/x-mbr-diskimage">
+    <comment>MBR/DOS disk image</comment>
+    <alias type="application/x-raw-disk-image"/>
+    <glob pattern="*.img"/>
+    <glob pattern="*.mbr"/>
+    <glob pattern="*.raw"/>
+    <magic>
+      <match type="string" value="\x55\xAA" offset="510"/>
+    </magic>
+  </mime-type>
   <mime-type type="application/vnd.efi.img">
     <comment>Raw disk image</comment>
     <alias type="application/x-raw-disk-image"/>
     <glob pattern="*.raw-disk-image"/>
     <glob pattern="*.img"/>
+    <glob pattern="*.raw"/>
     <!-- The magic GPT partition table header is at sector 1, which might a different byte offsets, depending on the sector size. Let's cover the 4 most relevant sectors sizes -->
     <magic>
       <match type="string" value="EFI PART" offset="512"/>
@@ -2016,6 +2027,7 @@ command to generate the output files.
     <comment>Raw disk image (XZ-compressed)</comment>
     <sub-class-of type="application/x-xz"/>
     <glob pattern="*.raw-disk-image.xz"/>
+    <glob pattern="*.raw.xz"/>
     <glob pattern="*.img.xz"/>
   </mime-type>
   <mime-type type="application/vnd.efi.iso">
