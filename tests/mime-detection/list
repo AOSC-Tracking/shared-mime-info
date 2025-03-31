@@ -1150,12 +1150,12 @@ test.nimble text/x-nimscript ox
 test.typ text/vnd.typst ox
 
 # The Settlers: Heritage of Kings files
-test-s5.bba application/x-settlers-hok-game-archive
-test.s5x application/x-settlers-hok-map
+test-s5.bba application/x-settlers-hok-game-archive xo
+test.s5x application/x-settlers-hok-map ox
 
 # The Settlers: Rise of an Empire files
-test-s6.bba application/x-settlers-roae-game-archive
-test.s6map application/x-settlers-roae-map
+test-s6.bba application/x-settlers-roae-game-archive xo
+test.s6map application/x-settlers-roae-map ox
 
 # OpenSSH public keys
 id_ecdsa.pub text/x-ssh-public-key x
