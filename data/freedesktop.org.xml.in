@@ -9177,6 +9177,8 @@ command to generate the output files.
 
   <mime-type type="text/snbt">
     <comment>Minecraft SNBT</comment>
+    <acronym>SNBT</acronym>
+    <expanded-acronym>Stringified Named Binary Tag</expanded-acronym>
     <sub-class-of type="text/plain"/>
     <generic-icon name="text-x-generic"/>
     <glob pattern="*.snbt"/>
