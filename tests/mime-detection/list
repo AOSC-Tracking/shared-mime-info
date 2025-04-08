@@ -1163,7 +1163,7 @@ pcb-drillFileNoExt application/x-excellon x
 # PAC script
 proxy.pac application/x-ns-proxy-autoconfig
 
-#Minecraft
+# Minecraft
 test.mcfunction text/mcfunction ox
 test.snbt text/snbt ox
 test.mcschema text/mcschema ox
