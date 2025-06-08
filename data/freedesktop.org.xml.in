@@ -9221,6 +9221,41 @@ command to generate the output files.
     </magic>
   </mime-type>
 
+  <mime-type type="text/mcfunction">
+    <comment>Minecraft function</comment>
+    <sub-class-of type="text/plain"/>
+    <generic-icon name="text-x-generic"/>
+    <glob pattern="*.mcfunction"/>
+  </mime-type>
+
+  <mime-type type="text/snbt">
+    <comment>Minecraft SNBT</comment>
+    <acronym>SNBT</acronym>
+    <expanded-acronym>Stringified Named Binary Tag</expanded-acronym>
+    <sub-class-of type="text/plain"/>
+    <generic-icon name="text-x-generic"/>
+    <glob pattern="*.snbt"/>
+  </mime-type>
+
+  <mime-type type="text/mcschema">
+    <comment>MCSchema</comment>
+    <sub-class-of type="text/plain"/>
+    <generic-icon name="text-x-generic"/>
+    <glob pattern="*.mcschema"/>
+  </mime-type>
+
+  <mime-type type="application/x-minecraft-region">
+    <comment>Minecraft region</comment>
+    <generic-icon name="package-x-generic"/>
+    <glob pattern="*.mcr"/>
+  </mime-type>
+
+  <mime-type type="application/x-minecraft-anvil-region">
+    <comment>Minecraft anvil region</comment>
+    <generic-icon name="package-x-generic"/>
+    <glob pattern="*.mca"/>
+  </mime-type>
+
   <mime-type type="image/x-phm">
     <comment>Portable HalfMap</comment>
     <glob pattern="*.phm"/>
