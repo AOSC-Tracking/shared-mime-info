@@ -9295,7 +9295,7 @@ command to generate the output files.
   </mime-type>
 
   <mime-type type="application/x-settlers-hok-game-archive">
-    <comment>The Settlers: Heritage of Kings Game Archive</comment>
+    <comment>The Settlers: Heritage of Kings game archive</comment>
     <generic-icon name="package-x-generic"/>
     <magic>
       <match type="string" value="BAF" offset="0">
@@ -9305,14 +9305,14 @@ command to generate the output files.
   </mime-type>
 
   <mime-type type="application/x-settlers-hok-map">
-    <comment>The Settlers: Heritage of Kings Map</comment>
+    <comment>The Settlers: Heritage of Kings map</comment>
     <sub-class-of type="application/x-settlers-hok-game-archive"/>
     <generic-icon name="package-x-generic"/>
     <glob pattern="*.s5x"/>
   </mime-type>
 
   <mime-type type="application/x-settlers-roae-game-archive">
-    <comment>The Settlers: Rise of an Empire Game Archive</comment>
+    <comment>The Settlers: Rise of an Empire game archive</comment>
     <generic-icon name="package-x-generic"/>
     <magic>
       <match type="string" value="BAF" offset="0">
@@ -9322,7 +9322,7 @@ command to generate the output files.
   </mime-type>
 
   <mime-type type="application/x-settlers-roae-map">
-    <comment>The Settlers: Rise of an Empire Map</comment>
+    <comment>The Settlers: Rise of an Empire map</comment>
     <sub-class-of type="application/x-settlers-roae-game-archive"/>
     <generic-icon name="package-x-generic"/>
     <glob pattern="*.s6map"/>
