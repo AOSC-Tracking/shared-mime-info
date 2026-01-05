@@ -830,7 +830,12 @@ command to generate the output files.
     <glob pattern="*.potm"/>
     <sub-class-of type="application/vnd.openxmlformats-officedocument.presentationml.template"/>
   </mime-type>
-    <mime-type type="application/vnd.ms-visio.drawing.main+xml">
+  <mime-type type="application/vnd.ms-outlook">
+    <comment>Outlook email template</comment>
+    <glob pattern="*.oft"/>
+    <glob pattern="*.msg"/>
+  </mime-type>
+  <mime-type type="application/vnd.ms-visio.drawing.main+xml">
     <comment>Office Open XML Visio drawing</comment>
     <generic-icon name="image-x-generic"/>
     <glob pattern="*.vsdx"/>
