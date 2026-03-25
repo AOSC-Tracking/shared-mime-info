@@ -989,18 +989,20 @@ bluerect.mdi image/vnd.ms-modi
 Stallman_Richard_-_The_GNU_Manifesto.fb2 application/x-fictionbook+xml
 Stallman_Richard_-_The_GNU_Manifesto.fb2.zip application/x-zip-compressed-fb2
 test.p7b application/x-pkcs7-certificates ox
+empty.cat application/vnd.ms-pki.seccat ox
 test.pkipath application/pkix-pkipath ox
 test.jks application/x-java-keystore
 test.jceks application/x-java-jce-keystore
 test.p12 application/pkcs12 ox
 # Copied from https://letsencrypt.org/certs/lets-encrypt-r3.pem
 test.cer application/pkix-cert
+test.crt application/pkix-cert
 # https://letsencrypt.org/certs/lets-encrypt-r3.pem with header and footer modified to contain X509
 test-x509.cer application/pkix-cert
 # https://letsencrypt.org/certs/lets-encrypt-r3.pem with header and footer modified to contain CA
-test.crt application/x-x509-ca-cert
+test-ca.crt application/x-x509-ca-cert x
 # https://letsencrypt.org/certs/lets-encrypt-r3.pem with header and footer modified to contain TRUSTED
-test-trusted.crt application/x-x509-ca-cert
+test-trusted.crt application/x-x509-ca-cert x
 # curl https://crl.root-x1.letsencrypt.org | openssl crl -inform DER -out test.crl
 test.crl application/pkix-crl
 test.sav application/x-spss-sav
