@@ -2322,11 +2322,23 @@ command to generate the output files.
     <generic-icon name="application-x-executable"/>
     <!-- Also matches the application/x-genesis-rom magic values, hence the higher priority -->
     <magic priority="60">
-      <match type="string" value="SEGADISCSYSTEM" offset="0">
+      <!-- 2048-byte sectors -->
+      <match type="string" value="SEGADISCSYSTEM\040\040" offset="0">
         <match type="string" value="SEGA" offset="256"/>
+        <match type="string" value="\040SEGA" offset="256"/>
       </match>
-      <match type="string" value="SEGADISCSYSTEM" offset="16">
+      <match type="string" value="SEGABOOTDISC\040\040\040\040" offset="0">
+        <match type="string" value="SEGA" offset="256"/>
+        <match type="string" value="\040SEGA" offset="256"/>
+      </match>
+      <!-- 2352-byte sectors -->
+      <match type="string" value="SEGADISCSYSTEM\040\040" offset="16">
         <match type="string" value="SEGA" offset="272"/>
+        <match type="string" value="\040SEGA" offset="272"/>
+      </match>
+      <match type="string" value="SEGABOOTDISC\040\040\040\040" offset="16">
+        <match type="string" value="SEGA" offset="272"/>
+        <match type="string" value="\040SEGA" offset="272"/>
       </match>
     </magic>
     <glob pattern="*.iso"/>
@@ -2336,10 +2348,16 @@ command to generate the output files.
          Should be Sega Pico in all but Japan: https://en.wikipedia.org/wiki/Sega_Pico -->
     <comment>Sega Pico ROM</comment>
     <generic-icon name="application-x-executable"/>
-    <magic>
-      <match type="string" value="SEGA PICO" offset="256"/>
+    <magic priority="60">
+      <match type="string" offset="256" value="SEGA PICO"/>
+      <match type="string" offset="256" value="SEGATOYS PICO"/>
+      <match type="string" offset="256" value="SEGA TOYS PICO"/>
+      <match type="string" offset="256" value="SAMSUNG PICO"/>
+      <match type="string" offset="256" value="IMA IKUNOUJYUKU"/>
+      <match type="string" offset="256" value="IMA IKUNOJYUKU"/>
+      <match type="string" offset="256" value="SEGA IAC"/>
     </magic>
-    <glob pattern="*.iso"/>
+    <glob pattern="*.md" weight="10"/>
   </mime-type>
   <mime-type type="application/x-saturn-rom">
     <comment>Sega Saturn disc image</comment>
@@ -3159,32 +3177,53 @@ command to generate the output files.
       <match type="string" value="GDBM" offset="0"/>
     </magic>
   </mime-type>
-  <mime-type type="application/x-genesis-rom">
-    <!-- Translate this to Mega Drive if the console was known as such in your locale
-         Should be Mega Drive in all but en_US, Mexico and Canada: https://en.wikipedia.org/wiki/Sega_Genesis#History -->
-    <comment>Genesis ROM</comment>
+  <mime-type type="application/x-genesis-rom-smd">
+    <!-- Translate "Genesis" to "Mega Drive" if the console was known as
+         such in your locale. Should be "Mega Drive" in all but en_US,
+         Mexico and Canada:
+         https://en.wikipedia.org/wiki/Sega_Genesis#History -->
+    <comment>Genesis ROM (SMD dump)</comment>
+    <acronym>SMD</acronym>
+    <expanded-acronym>Super Magic Drive</expanded-acronym>
     <generic-icon name="application-x-executable"/>
     <magic>
-      <match type="string" value="SEGA GENESIS" offset="256"/>
-      <match type="string" value="SEGA MEGADRIVE" offset="256"/>
-      <match type="string" value="SEGA MEGA DRIVE" offset="256"/>
-      <match type="string" value="SEGA_MEGA_DRIVE" offset="256"/>
-      <match type="string" value="SEGA SSF" offset="256"/>
-      <match type="string" value="EAGN" offset="640"/>
-      <match type="string" value="EAMG" offset="640"/>
+      <match type="byte" value="3" offset="1">
+        <match type="string" value="\xAA\xBB\x06" offset="8"/>
+      </match>
+    </magic>
+    <glob pattern="*.smd"/>
+  </mime-type>
+  <mime-type type="application/x-genesis-rom">
+    <!-- Translate "Genesis" to "Mega Drive" if the console was known as
+         such in your locale. Should be "Mega Drive" in all but en_US,
+         Mexico and Canada:
+         https://en.wikipedia.org/wiki/Sega_Genesis#History -->
+    <comment>Genesis ROM</comment>
+    <generic-icon name="application-x-executable"/>
+    <magic priority="50">
+      <!-- Intentionally using just the most generic form of the TMSS bytes.
+           This type is a fallback for anything that looks like a Sega 16-bit
+           machine ROM. Types for accessories and related consoles which share
+           the same, rather variable, header format should define longer and
+           more specific magic than this, with higher priorities. -->
+      <match type="string" offset="256" value="SEGA"/>
+      <match type="string" offset="256" value=" SEGA"/>
     </magic>
     <glob pattern="*.gen"/>
-    <glob pattern="*.smd"/>
     <glob pattern="*.md" weight="10"/>
+    <glob pattern="*.68k"/>
     <glob pattern="*.sgd"/>
   </mime-type>
   <mime-type type="application/x-genesis-32x-rom">
-    <!-- Translate this to Super 32X, Mega Drive 32X or Mega 32X if the system was known as such in your locale
-         Should be Super 32X in Japan, Mega Drive 32X in PAL region and Mega 32X in Brazil: https://en.wikipedia.org/wiki/32X -->
+    <!-- Translate "Genesis 32X" to "Super 32X", "Mega Drive 32X",
+         or "Mega 32X" if the system was known as such in your locale.
+         Should be "Super 32X" in Japan, "Mega Drive 32X" in PAL regions,
+         and "Mega 32X" in Brazil: https://en.wikipedia.org/wiki/32X -->
     <comment>Genesis 32X ROM</comment>
     <generic-icon name="application-x-executable"/>
-    <magic>
-      <match type="string" value="SEGA 32X" offset="256"/>
+    <magic priority="60">
+      <match type="string" offset="256" value="SEGA 32X"/>
+      <match type="string" offset="256" value="SEGA SUPER 32X"/>
     </magic>
     <glob pattern="*.32x"/>
     <glob pattern="*.mdx"/>
