@@ -10118,21 +10118,21 @@ command to generate the output files.
     <sub-class-of type="text/plain"/>
     <glob pattern="*.puml"/>
     <magic priority="30">
-      <match value="@startuml" type="string" offset="0:512"/>
-      <match value="@startjson" type="string" offset="0:512"/>
-      <match value="@startyaml" type="string" offset="0:512"/>
-      <match value="@startebnf" type="string" offset="0:512"/>
-      <match value="@startregex" type="string" offset="0:512"/>
-      <match value="@startnwdiag" type="string" offset="0:512"/>
-      <match value="@startsalt" type="string" offset="0:512"/>
-      <match value="@startditaa" type="string" offset="0:512"/>
-      <match value="@startgantt" type="string" offset="0:512"/>
-      <match value="@startchronology" type="string" offset="0:512"/>
-      <match value="@startmindmap" type="string" offset="0:512"/>
-      <match value="@startwbs" type="string" offset="0:512"/>
-      <match value="@startchen" type="string" offset="0:512"/>
-      <match value="@startchart" type="string" offset="0:512"/>
-      <match value="@startfiles" type="string" offset="0:512"/>
+      <match value="@startuml" type="string" offset="0:128"/>
+      <match value="@startjson" type="string" offset="0:128"/>
+      <match value="@startyaml" type="string" offset="0:128"/>
+      <match value="@startebnf" type="string" offset="0:128"/>
+      <match value="@startregex" type="string" offset="0:128"/>
+      <match value="@startnwdiag" type="string" offset="0:128"/>
+      <match value="@startsalt" type="string" offset="0:128"/>
+      <match value="@startditaa" type="string" offset="0:128"/>
+      <match value="@startgantt" type="string" offset="0:128"/>
+      <match value="@startchronology" type="string" offset="0:128"/>
+      <match value="@startmindmap" type="string" offset="0:128"/>
+      <match value="@startwbs" type="string" offset="0:128"/>
+      <match value="@startchen" type="string" offset="0:128"/>
+      <match value="@startchart" type="string" offset="0:128"/>
+      <match value="@startfiles" type="string" offset="0:128"/>
     </magic>
   </mime-type>
 </mime-info>
