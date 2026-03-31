@@ -70,11 +70,17 @@ variables:
   variables:
     # bump this tag every time you change something which requires rebuilding
     # the base image (e.g. changing dependencies)
-    FDO_DISTRIBUTION_TAG: "2022-08-15.0"
+    FDO_DISTRIBUTION_TAG: "2024-08-09.0"
     BUILD_OS: fedora
     FDO_DISTRIBUTION_VERSION: 38
     FDO_DISTRIBUTION_PACKAGES: "gcc gcc-c++ glibc-devel libxml2-devel glib2-devel gettext git xmlto findutils gettext-devel meson"
-  
+    # Install tx for use in the push-translation-source-strings job
+    FDO_DISTRIBUTION_EXEC: |
+      mkdir -p /opt/tx/bin ;
+      cd /opt/tx/bin ;
+      curl -L "https://github.com/transifex/cli/releases/download/v1.6.14/tx-linux-amd64.tar.gz" \
+        | tar -zx tx ;
+
 .fedora-x86_64:
   extends:
     - .os-fedora
@@ -119,3 +125,16 @@ fedora-x86_64-build:
   extends:
     - .build-env-fedora-x86_64
     - .do-build
+
+push-translation-source-strings:
+  extends:
+    - .build-env-fedora-x86_64
+  stage: "Build and test"
+  script:
+    # Where we installed tx when preparing the image
+    - export PATH=/opt/tx/bin:$PATH
+    - meson setup _build
+    - ninja -C _build shared-mime-info-pot
+    - tx push --source
+  rules:
+    - if: $CI_COMMIT_BRANCH == "master"
