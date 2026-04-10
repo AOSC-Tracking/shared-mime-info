@@ -3,12 +3,18 @@ if build_machine.system() != 'windows'
     install_man('update-mime-database.1')
 endif
 
-freedesktop_org_xml = i18n.merge_file(
+freedesktop_org_xml = custom_target(
     input: 'freedesktop.org.xml.in',
     output: 'freedesktop.org.xml',
-    data_dirs: '.',
-    po_dir: '../po',
-    type: 'xml',
+    command: [
+      'msgfmt', '--xml', '-d', meson.project_source_root() / 'po',
+      '--template', '@INPUT@',
+      '--preserve-tags',
+      '-o', '@OUTPUT@',
+    ],
+    env: {
+      'GETTEXTDATADIRS': meson.project_source_root() / 'data',
+    },
     install: true,
     install_dir: get_option('datadir') / 'mime' / 'packages',
 )
